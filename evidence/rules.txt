@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: 1,000 daily courses preserve the 45s budget, cue mix and timing windows
+ok 1 - 1,000 daily courses preserve the 45s budget, cue mix and timing windows
+  ---
+  duration_ms: 16.728291
+  type: 'test'
+  ...
+# Subtest: no pre-fire or guess-spam, including unpainted signals
+ok 2 - no pre-fire or guess-spam, including unpainted signals
+  ---
+  duration_ms: 0.244959
+  type: 'test'
+  ...
+# Subtest: first painted frame starts latency, exact speed tiers and first answer lock
+ok 3 - first painted frame starts latency, exact speed tiers and first answer lock
+  ---
+  duration_ms: 0.070792
+  type: 'test'
+  ...
+# Subtest: stop calls must actually appear and require restraint
+ok 4 - stop calls must actually appear and require restraint
+  ---
+  duration_ms: 0.233
+  type: 'test'
+  ...
+# Subtest: gesture retry, directional vector, scale and translation, one bonus only
+ok 5 - gesture retry, directional vector, scale and translation, one bonus only
+  ---
+  duration_ms: 0.347458
+  type: 'test'
+  ...
+# Subtest: skipping teach allows a reduced house sign, with no inherited vector
+ok 6 - skipping teach allows a reduced house sign, with no inherited vector
+  ---
+  duration_ms: 0.302042
+  type: 'test'
+  ...
+# Subtest: full scoring, median and deterministic splits
+ok 7 - full scoring, median and deterministic splits
+  ---
+  duration_ms: 0.230083
+  type: 'test'
+  ...
+# Subtest: top five bound, tie order, midnight and corrupt storage
+ok 8 - top five bound, tie order, midnight and corrupt storage
+  ---
+  duration_ms: 6.783375
+  type: 'test'
+  ...
+# Subtest: a loop, peak and sideways swipe teach different tricks
+ok 9 - a loop, peak and sideways swipe teach different tricks
+  ---
+  duration_ms: 0.322125
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.173417

@@ -1,0 +1,5 @@
+Pip mesh, face UVs, isolated paws and 13 weighted joints passed
+Bean mesh, face UVs, isolated paws and 13 weighted joints passed
+Coco mesh, face UVs, isolated paws and 13 weighted joints passed
+Maple mesh, face UVs, isolated paws and 13 weighted joints passed
+Nori mesh, face UVs, isolated paws and 13 weighted joints passed

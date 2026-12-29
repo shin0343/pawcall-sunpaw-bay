@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: Echo has a 20s clock and no back-to-back identical calls or starts
+ok 1 - Echo has a 20s clock and no back-to-back identical calls or starts
+  ---
+  duration_ms: 3.337542
+  type: 'test'
+  ...
+# Subtest: An early press is ignored, corrected steps do not earn points
+ok 2 - An early press is ignored, corrected steps do not earn points
+  ---
+  duration_ms: 0.28075
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27.285666
+chromium PASS ranked result coaching, 450 points, trick progress and one completed turn retained through a memory timeout
+chromium PASS 3 memory rounds, key + touch, correction, clean ranking, 4 viewports, automatic reset and return to ranked play
+webkit PASS ranked result coaching, 450 points, trick progress and one completed turn retained through a memory timeout
+webkit PASS 3 memory rounds, key + touch, correction, clean ranking, 4 viewports, automatic reset and return to ranked play
+firefox PASS ranked result coaching, 450 points, trick progress and one completed turn retained through a memory timeout
+firefox PASS 3 memory rounds, key + touch, correction, clean ranking, 4 viewports, automatic reset and return to ranked play

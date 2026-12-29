@@ -1,0 +1,9 @@
+156.0.8078.4 1280x720, secondary window, real clock, WebGL True
+Run 1   45.00s   60.0 frames/s   RAF p95 16.7ms   largest gap 16.8ms   20/20 taps · 4/4 holds · 244 ms median · Trick +300
+Run 2   45.04s   59.9 frames/s   RAF p95 16.7ms   largest gap 16.8ms   20/20 taps · 4/4 holds · 234 ms median · Trick +300
+Run 3   45.02s   60.0 frames/s   RAF p95 16.7ms   largest gap 16.8ms   20/20 taps · 4/4 holds · 232 ms median · Trick +300
+Run 4   45.02s   60.0 frames/s   RAF p95 16.7ms   largest gap 16.8ms   20/20 taps · 4/4 holds · 238 ms median · Trick +300
+Run 5   45.02s   60.0 frames/s   RAF p95 16.8ms   largest gap 16.8ms   20/20 taps · 4/4 holds · 232 ms median · Trick +300
+Elapsed between first start and last result 241.35 s. Scripted delay after each result 4000 ms
+Anonymous station report (automated run) {'schema': 'pack-rush-station-1', 'starts': 5, 'completed': 5, 'ranked': 5, 'idle': 0, 'aborted': 0, 'earlySuccess': 5, 'learned': 5, 'repeated': 5, 'shows': 1, 'solo': 0, 'helped': 0, 'soloTricks': 0, 'handoffs': 4, 'medianGapMs': 4053, 'gapWindow': 4, 'elapsedMs': 241285}
+PASS every call, stop and trick, scoreboard agreement and automatic reset

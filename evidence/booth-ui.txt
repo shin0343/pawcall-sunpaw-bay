@@ -1,0 +1,16 @@
+chromium 156.0.8078.4
+PASS practice calls and decoys leave ranking and station counters untouched
+PASS numeric report, 3 ranked, 3 own signs, 1 show and 3800 ms median gap
+PASS simulated one-use observer control in an isolated tab. No human observations collected.
+PASS 5 rotation changes with rendered pixel checks
+PASS Korean compact layout, idle exclusion, relay persists, operator observations reset on reload
+firefox 157.0
+PASS practice calls and decoys leave ranking and station counters untouched
+PASS simulated one-use observer control in an isolated tab. No human observations collected.
+PASS 5 rotation changes with rendered pixel checks
+PASS Korean compact layout, idle exclusion, relay persists, operator observations reset on reload
+webkit 26.5
+PASS practice calls and decoys leave ranking and station counters untouched
+PASS simulated one-use observer control in an isolated tab. No human observations collected.
+PASS 5 rotation changes with rendered pixel checks
+PASS Korean compact layout, idle exclusion, relay persists, operator observations reset on reload

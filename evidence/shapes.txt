@@ -1,0 +1,6 @@
+Synthetic draws      900
+Intended trick      900
+Own sign accepted   900
+Different-shape comparisons 1800
+Other sign accepted with cosine alone 613
+Other sign accepted after shape check 0

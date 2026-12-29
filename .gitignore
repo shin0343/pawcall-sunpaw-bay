@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+*.py[cod]
+.idea/workspace.xml
+.idea/shelf/
+.idea/libraries/
+.idea/dataSources*
+.DS_Store
+capture/
+.coverage*
+*.webm
+*.mp4
+
+arcade-test.html

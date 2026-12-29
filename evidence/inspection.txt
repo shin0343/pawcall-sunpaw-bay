@@ -1,0 +1,39 @@
+CLI log excerpts and finding counts from the XML reports. Local paths removed.
+
+Before cleanup
+Starting up PyCharm 2025.2.4 (build PC-252.27397.106)…done.
+Inspecting with the 'Booth' profile
+Analyzing code in …/event_build.py
+Analyzing code in …/rush_reel.py
+Analyzing code in …/rush_live.py
+Analyzing code in …/rush_film.py
+Analyzing code in …/rush_test.py
+Analyzing code in …/test_entry.py
+Done.
+.descriptions   0
+PyInterpreterInspection   6
+PyShadowingNamesInspection   3
+  rush_film.py 33   Shadows name 'target' from outer scope
+  rush_test.py 74   Shadows name 'i' from outer scope
+  rush_test.py 99   Shadows name 'k' from outer scope
+PyUnusedLocalInspection   1
+  rush_test.py 74   Local variable 'i' value is not used
+SpellCheckingInspection   17
+
+Fresh project after cleanup
+Starting up PyCharm 2025.2.4 (build PC-252.27397.106)…done.
+Inspecting with the 'Booth' profile
+Analyzing code in …/event_build.py
+Analyzing code in …/rush_reel.py
+Analyzing code in …/rush_live.py
+Analyzing code in …/rush_film.py
+Analyzing code in …/rush_test.py
+Analyzing code in …/test_entry.py
+Done.
+.descriptions   0
+PyInterpreterInspection   6
+SpellCheckingInspection   17
+
+Interpreter settings are local. The isolated inspection copy had no selected SDK.
+Spelling alerts include the project name, browser event names and FFmpeg options.
+Python 3.11.2 was used for the separate runtime tests.

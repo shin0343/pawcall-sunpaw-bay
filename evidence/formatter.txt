@@ -1,0 +1,11 @@
+PyCharm 2025.2.4, build PC-252.27397.106 Formatter
+Formatting $PROJECT_DIR$/event_build.py...OK
+Formatting $PROJECT_DIR$/test_entry.py...OK
+Formatting $PROJECT_DIR$/rush_test.py...OK
+Formatting $PROJECT_DIR$/rush_film.py...OK
+Formatting $PROJECT_DIR$/rush_live.py...OK
+Formatting $PROJECT_DIR$/rush_reel.py...OK
+Formatting $PROJECT_DIR$/submission_pack.py...OK
+
+7 file(s) scanned.
+7 file(s) formatted.

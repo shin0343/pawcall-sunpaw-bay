@@ -1,0 +1,130 @@
+Wrote 2200128 bytes to Pawcall-Rush.html
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.271s
+
+OK
+Wrote 2200128 bytes to rush test with spaces.html
+TAP version 13
+# Subtest: every ordering of three distinct tricks gives exactly one finale and a fresh set
+ok 1 - every ordering of three distinct tricks gives exactly one finale and a fresh set
+  ---
+  duration_ms: 0.777
+  type: 'test'
+  ...
+# Subtest: an unranked, unrepeated, unknown or house sign cannot contribute
+ok 2 - an unranked, unrepeated, unknown or house sign cannot contribute
+  ---
+  duration_ms: 0.105208
+  type: 'test'
+  ...
+# Subtest: relay storage is defensive, compatible with older boards and isolated by date
+ok 3 - relay storage is defensive, compatible with older boards and isolated by date
+  ---
+  duration_ms: 0.097958
+  type: 'test'
+  ...
+# Subtest: staff marks a played run at most once, with no automatic first-time claims
+ok 4 - staff marks a played run at most once, with no automatic first-time claims
+  ---
+  duration_ms: 0.126709
+  type: 'test'
+  ...
+# Subtest: idle, aborted and interrupted sequences cannot fabricate handoffs or observations
+ok 5 - idle, aborted and interrupted sequences cannot fabricate handoffs or observations
+  ---
+  duration_ms: 0.092792
+  type: 'test'
+  ...
+# Subtest: handoff clock includes gaps and retains a bounded median window
+ok 6 - handoff clock includes gaps and retains a bounded median window
+  ---
+  duration_ms: 0.689708
+  type: 'test'
+  ...
+# Subtest: Echo has a 20s clock and no back-to-back identical calls or starts
+ok 7 - Echo has a 20s clock and no back-to-back identical calls or starts
+  ---
+  duration_ms: 3.558083
+  type: 'test'
+  ...
+# Subtest: An early press is ignored, corrected steps do not earn points
+ok 8 - An early press is ignored, corrected steps do not earn points
+  ---
+  duration_ms: 0.301875
+  type: 'test'
+  ...
+# Subtest: 1,000 daily courses preserve the 45s budget, cue mix and timing windows
+ok 9 - 1,000 daily courses preserve the 45s budget, cue mix and timing windows
+  ---
+  duration_ms: 17.872333
+  type: 'test'
+  ...
+# Subtest: no pre-fire or guess-spam, including unpainted signals
+ok 10 - no pre-fire or guess-spam, including unpainted signals
+  ---
+  duration_ms: 0.263958
+  type: 'test'
+  ...
+# Subtest: first painted frame starts latency, exact speed tiers and first answer lock
+ok 11 - first painted frame starts latency, exact speed tiers and first answer lock
+  ---
+  duration_ms: 0.076625
+  type: 'test'
+  ...
+# Subtest: stop calls must actually appear and require restraint
+ok 12 - stop calls must actually appear and require restraint
+  ---
+  duration_ms: 0.243541
+  type: 'test'
+  ...
+# Subtest: gesture retry, directional vector, scale and translation, one bonus only
+ok 13 - gesture retry, directional vector, scale and translation, one bonus only
+  ---
+  duration_ms: 0.449834
+  type: 'test'
+  ...
+# Subtest: skipping teach allows a reduced house sign, with no inherited vector
+ok 14 - skipping teach allows a reduced house sign, with no inherited vector
+  ---
+  duration_ms: 0.162
+  type: 'test'
+  ...
+# Subtest: full scoring, median and deterministic splits
+ok 15 - full scoring, median and deterministic splits
+  ---
+  duration_ms: 0.190542
+  type: 'test'
+  ...
+# Subtest: top five bound, tie order, midnight and corrupt storage
+ok 16 - top five bound, tie order, midnight and corrupt storage
+  ---
+  duration_ms: 6.967458
+  type: 'test'
+  ...
+# Subtest: a loop, peak and sideways swipe teach different tricks
+ok 17 - a loop, peak and sideways swipe teach different tricks
+  ---
+  duration_ms: 0.334416
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.796166
+Synthetic draws      900
+Intended trick      900
+Own sign accepted   900
+Different-shape comparisons 1800
+Other sign accepted with cosine alone 613
+Other sign accepted after shape check 0
+Pip mesh, face UVs, isolated paws and 13 weighted joints passed
+Bean mesh, face UVs, isolated paws and 13 weighted joints passed
+Coco mesh, face UVs, isolated paws and 13 weighted joints passed
+Maple mesh, face UVs, isolated paws and 13 weighted joints passed
+Nori mesh, face UVs, isolated paws and 13 weighted joints passed

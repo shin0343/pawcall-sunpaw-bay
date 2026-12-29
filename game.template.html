@@ -1,0 +1,660 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawcall · Sunpaw Bay</title>
+<link rel="stylesheet" href="menu.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:600 16px/1.35 "Avenir Next","Segoe UI",sans-serif;color:#172f51;background:#fff9e9;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:10px 15px;border-radius:18px;font-weight:750}
+button:hover{filter:brightness(.96)}
+button:focus-visible{outline:3px solid #285fdd;outline-offset:3px}
+button:disabled{opacity:.45;cursor:auto}
+header,section,footer{width:min(1180px,94%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:23px 0}
+.logo{display:flex;align-items:center;gap:9px;font-size:32px;font-weight:1000;color:#2244b3;letter-spacing:-2px}
+.logo svg{width:37px;transform:rotate(-15deg)}
+header span{font-weight:700;font-size:15px;letter-spacing:0;margin-left:9px;color:#577071}
+#reset{border:2px solid #193354}
+section{display:grid;grid-template-columns:1.32fr 1fr;background:white;border:3px solid #172f51;overflow:hidden;border-radius:34px;box-shadow:0 7px #172f51}
+#park{position:relative;display:grid;place-items:end center;background:linear-gradient(#85dcff,#c4f3ff 59%,#a1da63 60%);overflow:hidden}
+#park>svg{width:100%;height:100%;position:absolute;inset:0}
+#puppy{width:min(100%,680px);z-index:2;position:absolute;bottom:0}
+.status{position:absolute;top:6%;left:5%;right:5%;text-align:center;z-index:4;pointer-events:none}
+#speech{background:white;display:inline-block;padding:.66em 1.1em;box-shadow:0 4px #233f6133;border:2.5px solid;border-radius:23px;font-weight:850;font-size:clamp(17px,1.65vw,25px);letter-spacing:-.6px;position:relative}
+#speech:after{content:"";width:14px;height:14px;border:solid #172f51;border-width:0 0 2px 2px;position:absolute;background:white;bottom:-9px;left:calc(50% - 8px);transform:rotate(-45deg)}
+#panel{padding:clamp(20px,2.7vw,44px);border-left:3px solid}
+h1{font-size:clamp(28px,3.2vw,44px);margin:.11em 0;letter-spacing:-1.65px;line-height:1.12;font-weight:900}
+#phase{font-size:15px;color:#2954c4;letter-spacing:.1px}
+#progress{font-size:17px;font-weight:800}
+p{margin:.6em 0;color:#53627d;min-height:2.7em;font-size:clamp(14px,1.28vw,17px)}
+#pad{display:block;touch-action:none;width:100%;height:clamp(160px,30vh,295px);margin:20px 0 14px;border:2px dashed #88a5d1;background:radial-gradient(#c7d9f2 1px,transparent 1.6px) 0 0/20px 20px,#f2f8ff;cursor:crosshair;border-radius:20px}
+nav button{flex:1;border:2px solid #c6d6ea;border-radius:15px;background:white;padding:7px 1px;min-width:0}
+nav svg{display:block;width:100%;height:40px}
+.active:disabled{opacity:1}.active{background:#fff2b0;border-color:#172f51;box-shadow:0 3px #172f51}
+#play{width:100%;background:#254dce;color:white;font-size:19px;margin-top:20px;box-shadow:0 4px #102e73;padding:13px 10px}
+#play:disabled{background:#c8d6ec;color:#596885;opacity:1;box-shadow:none}
+#paw{transform-origin:343px 437px}
+#tail{transform-origin:385px 410px;animation:wag .45s ease-in-out alternate infinite}
+#head{transform-origin:300px 338px;animation:breathe 2s ease-in-out infinite alternate}
+#pupil{transform-origin:300px 274px;animation:blink 5s infinite}
+@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.05)}}
+@keyframes breathe{to{transform:rotate(3deg) translateY(3px)}}
+@keyframes wag{to{transform:rotate(19deg)}}
+footer{padding:24px 2px;color:#415679;font-size:14px}
+#inspect{background:#ffe29c;color:#142e50}
+dialog{border-radius:22px;border:3px solid #193354;max-width:min(95%,620px);padding:24px;color:#193354}
+dialog::backdrop{background:#132d599c}
+#plot{display:block;width:100%;background:#f3f7fe;border-radius:18px}
+#clock{height:6px;border-radius:6px;background:#ff833b;width:100%;visibility:hidden;margin:6px 0 0}
+#park[data-state="love"] #heart{opacity:1}
+#heart{opacity:0;transition:opacity .22s}
+#bone{cursor:pointer}
+@media(max-width:820px){
+  header{padding:9px 0}.logo{font-size:26px}.logo svg{width:30px}header span{display:none}
+  section{grid-template-columns:1fr;border-radius:24px}
+  #park{height:clamp(240px,38dvh,395px)}#panel{padding:14px 18px;border:0;border-top:3px solid}
+  #pad{height:clamp(119px,21dvh,210px);margin:9px 0}#play{margin:10px 0 3px;padding:9px 0;font-size:16px}
+  h1{font-size:26px;margin:0}p{min-height:0;margin:.3em 0;font-size:13px}
+  #progress,#phase,nav button{font-size:14px}nav svg{height:25px}
+  footer{font-size:12px}footer button{min-width:108px}
+  #speech{font-size:15px;padding:7px 14px}.status{top:4%}
+}
+
+#podium{background:#eff6ff;border-radius:18px;margin:14px 0;padding:14px}
+#podium b{display:block;margin-bottom:.2em}
+#podium div{display:flex;justify-content:space-between;background:white;padding:7px 12px;margin:5px 0;border-radius:9px}
+#podium strong{color:#2356ca}
+#podium small{display:block;color:#53627d;line-height:1.3}
+[hidden]{display:none!important}
+#clock{margin-bottom:5px}
+@media(max-width:820px){footer{padding:15px 2px;font-size:11px} #panel{padding-top:10px} #clock{height:3px;margin:3px 0}#park{height:clamp(225px,36dvh,395px)}}
+.tools{gap:14px}#locale{font-size:14px;color:#214bb1}
+#yes{color:white;background:#214bb1}
+#thought{position:absolute;z-index:3;top:23%;left:4%;width:20%;max-width:130px;aspect-ratio:1.27;background:#fffefa;border:3px solid #173656;border-radius:42%;box-shadow:0 5px #17365628;transform:rotate(-9deg);pointer-events:none}
+#thought:after,#thought:before{content:"";position:absolute;right:12%;bottom:-12%;width:14%;aspect-ratio:1;background:white;border:2px solid #173656;border-radius:50%}
+#thought:after{right:0;bottom:-25%;width:6%}
+#thought svg{width:100%;height:100%}
+#panel{position:relative}
+#feedback{display:flex;align-items:center;justify-content:space-between;margin:-5px 0 12px;gap:8px;font-size:14px}
+#reward{color:#673811;background:#ffdc89;padding:8px 12px}
+#reward:disabled{opacity:1;background:#d7f1cb;color:#235128}
+#save{accent-color:#214bb1;width:19px;height:19px;vertical-align:middle}
+footer label{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #1c65c2;outline-offset:2px}
+#park[data-state="happy"] #heart,#park[data-state="happy"] #happy{opacity:1}
+#park[data-state="happy"] #pupil{opacity:0}
+nav button.match{border-color:#248258;background:#e4ffd6}
+#task{font-size:clamp(26px,2.7vw,40px);overflow-wrap:anywhere}
+html[lang=ko]{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+#park{min-height:490px}
+#panel p{line-height:1.4}
+@media(max-width:820px){
+  #park{min-height:0}
+  .tools{gap:4px}#locale,#reset{padding:8px 10px;font-size:13px}
+  #feedback{margin:0 0 8px;font-size:12px}#reward{padding:5px 9px}
+  #task{font-size:23px}
+  #thought{max-width:75px}
+}
+@media(max-width:380px){.logo{font-size:22px;gap:5px}.logo svg{width:24px}#locale,#reset{padding:7px;font-size:12px}}
+@media(min-width:821px) and (max-height:815px){
+  header{padding:12px 0}footer{padding:14px 0}
+  #panel{padding:22px 28px}#pad{height:26vh;margin:13px 0}
+  #play{margin-top:15px}nav svg{height:33px}
+}
+#openScreen{color:#2349ab;border:1px solid #2244b348}
+#crowd{display:flex;gap:1em;flex-direction:column;padding:26px;border-left:3px solid}
+#crowd h2{margin:0;font-size:1.45em}
+#crowdCues{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#crowdCues div{padding:14px 5px;border-radius:22px;text-align:center;background:#f1f6ff;font-weight:800}
+#crowdCues svg{display:block;width:100%;height:134px}
+#crowdState{color:#254dce;font-weight:900;font-size:1.15em}
+#dailyList div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.15em;background:#fff4c6;padding:10px 18px;margin:5px 0;border-radius:15px}
+#audienceTitle{font-size:1.1em;color:#2847a3}
+body.crowd #panel,body.crowd footer,body.crowd .tools{display:none}
+body.crowd #park{min-height:min(76vh,700px)}
+@media(max-width:820px){footer{flex-wrap:wrap;gap:6px}#openScreen,#inspect{padding:7px 11px;font-size:12px;min-width:0}footer label{width:100%}body.crowd #park{min-height:0}#crowd{padding:12px;border-left:0;border-top:3px solid}#crowdCues svg{height:64px}}
+#head,#tail,#pupil{animation:none}
+#neck{transform-origin:300px 344px;transition:transform .28s cubic-bezier(.2,.75,.25,1.15)}
+#look{transition:transform .14s ease-out}
+#breath{transform-origin:300px 476px;animation:chest 3.1s ease-in-out infinite}
+#tail{animation:swish 1.08s ease-in-out infinite}
+#tongue{transform-origin:300px 299px;animation:pant 1.1s ease-in-out infinite}
+#pupil{animation:eyes 7.5s linear infinite}
+#park:is([data-state=happy],[data-state=love]) #tail{animation-duration:.43s}
+#park[data-state=happy] #tongue{animation-duration:.5s}
+@keyframes chest{50%{transform:scale(1.008,1.022)}}
+@keyframes swish{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(20deg)}}
+@keyframes pant{50%{transform:scaleY(.74)}}
+@keyframes eyes{0%,29%,32%,78%,81%,84%,87%,100%{transform:scaleY(1)}30.5%,79.5%,85.5%{transform:scaleY(.04)}}
+#park #puppy{height:100%;width:100%;max-width:720px}
+#park:not(.walking) #dog,#ball{cursor:grab;touch-action:none}
+#park #dog:active{cursor:grabbing}
+#effects,.overlay{position:absolute;inset:0;pointer-events:none;z-index:5}
+#effects i{position:absolute;font:bold 32px/1 sans-serif;color:#ff4561;text-shadow:0 2px white,0 -1px white}
+#park .status{top:4%;pointer-events:none}
+#speech{font-size:clamp(15px,1.46vw,21px)}
+header{padding:15px 0;gap:8px}
+.logo span{display:none}
+#places{display:flex;gap:4px}
+#places button{display:flex;align-items:center;gap:6px;padding:10px 15px}
+#places svg,.choices svg{width:26px;height:26px;flex:none}
+#places button[aria-pressed=true]{background:#ffdc79;box-shadow:inset 0 0 0 2px #172f51,0 2px #172f51}
+body.crowd #places,body.crowd #day{display:none}
+#day{border-left:3px solid;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:15px}
+#day h1{font-size:clamp(25px,2.5vw,36px);margin:0}
+#day p{margin:0;line-height:1.45;min-height:2.9em}
+#kicker{color:#274eb9;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+#kicker button{padding:4px 10px;border:1px solid #aac1e5;font-size:14px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choices button{display:flex;align-items:center;justify-content:flex-start;gap:9px;border:2px solid #c6d6ea;padding:12px 10px;border-radius:16px;font-size:15px;line-height:1.25;text-align:left}
+.choices button[aria-pressed=true]{border-color:#2055c7;background:#ecf3ff}
+.choices button.primary{background:#254dce;color:white;justify-content:center;border:0;min-height:52px;box-shadow:0 4px #102e73;grid-column:1/-1;font-size:18px}
+.choices button.danger{background:#ab3334}
+.choices button:active{transform:translateY(2px)}
+#vitals{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding-top:17px;border-top:2px dashed #d9dfeb}
+.meter{display:flex;justify-content:space-between;font-size:14px}
+.track{height:9px;border-radius:9px;background:#eaf0f8;overflow:hidden;margin-top:5px}
+.track b{display:block;height:100%;border-radius:9px;transition:width .38s}
+#report{background:#fff4ce;border-radius:14px;padding:12px 15px;font-size:15px;min-height:46px}
+#route{display:flex;gap:5px}
+#route b{height:9px;background:#dce7f7;border-radius:9px;flex:1}
+#route b.done{background:#37ac84}
+#route b.now{background:#ffac33}
+#park.walking #puppy,#park.walking>svg:first-child,#park.walking #thought{display:none}
+#park.walking{background:#9de4ff;cursor:pointer;touch-action:manipulation}
+#park #street{width:100%;height:100%;position:absolute;bottom:0;left:0;z-index:2}
+#park.sleep #breath{animation-duration:4.2s}
+#park.sleep #tail{animation-duration:5s}
+#park.sleep #tongue,#park.sleep #pupil{opacity:0}
+#park.sleep #happy{opacity:1;transform:translateY(512px) scaleY(-1)}
+#park.sleep #neck{transform:translateY(56px) rotate(9deg) !important}
+#park.sleep #dog{transform:scaleY(.86);transform-origin:300px 478px}
+#park.sleep #ball,#park.toy #ball{visibility:hidden}
+#rope,#foam,#bowl{cursor:grab;touch-action:none}
+#foam .orb{cursor:pointer}
+#puppy{overflow:visible}
+#scrub{pointer-events:none}
+#day .small{font-size:14px;text-align:center;color:#485e80}
+#day [disabled]{opacity:.55}
+#day button{touch-action:manipulation}
+@media(max-width:1000px){
+  #places button{padding:9px;font-size:14px}
+  #day{padding:18px}.tools{gap:3px}
+}
+@media(max-width:820px){
+  header{flex-wrap:wrap;padding:7px 0 12px}
+  #places{order:3;width:100%;justify-content:space-between;gap:1px}
+  #places button{padding:7px 3px;justify-content:center;flex:1;gap:4px}
+  #places svg{width:20px;height:20px}
+  #day{border:0;border-top:3px solid;padding:16px;gap:10px}
+  #day h1{font-size:23px}
+  #day p{font-size:14px;min-height:0}
+  #report{padding:10px 12px;font-size:14px;min-height:0}
+  .choices button{font-size:14px;padding:9px 7px;gap:6px}
+  #vitals{padding-top:10px;gap:8px 15px}
+  .meter{font-size:13px}
+  #park{height:clamp(238px,34dvh,408px)}
+  #speech{font-size:14px}
+}
+
+#park #street{overflow:visible}
+#countdown{transition:none}
+#park.sleep:after{content:'';position:absolute;inset:0;pointer-events:none;background:#43387147;z-index:3}
+#park.sleep #effects i{font-size:40px;color:white;text-shadow:0 3px #505191}
+#park.sleep #heart{opacity:0}
+#park[data-mood=sick]:not(.sleep):not([data-state=happy]) #tongue,
+#park[data-mood=sick]:not(.sleep):not([data-state=happy]) #smile{display:none}
+#frown{display:none}
+#park[data-mood=sick]:not(.sleep):not([data-state=happy]) #frown{display:block}
+#park[data-mood=sick] #tail,#park[data-mood=tired] #tail{animation-duration:3s}
+#park[data-mood=sick] #earL,#park[data-mood=tired] #earL{transform-origin:192px 192px;transform:rotate(-26deg)}
+#park[data-mood=sick] #earR,#park[data-mood=tired] #earR{transform-origin:408px 192px;transform:rotate(26deg)}
+#park[data-mood=tired] #neck{translate:0 13px}
+#park[data-mood=tired] #tongue{animation-duration:.54s}
+#park[data-mood=sick] #neck{translate:0 11px}
+#park #street{max-height:100%}
+#park.walking #effects{z-index:4}
+#park.sleep #puppy{transition:filter .55s}
+#park:not(.walking) #puppy{touch-action:pan-y}
+#park:not(.walking) #puppy:has(#foam),#park:not(.walking) #puppy:has(#scrub){touch-action:none}
+#sound{display:grid;place-items:center;padding:8px;color:#254dce}
+#sound[aria-pressed=true]{background:#d9edf9}
+@media(max-width:925px) and (min-width:821px){.logo{font-size:24px}.logo svg{width:27px}#reset,#locale{font-size:14px;padding:8px}}
+@media(max-width:380px){#sound{padding:4px}.logo{font-size:20px}#places button{font-size:12px}}
+#motionSwitch{position:absolute;z-index:9;bottom:10px;right:10px;font-size:12px;padding:7px 10px;color:#17385a;background:#fffc;border:1px solid #254dce47}
+#park.fetching #dog,#park.fetching #shadow,#park.fetching #heart,#park.pulling #tongue,.crowd #motionSwitch{display:none}
+#countdown,#clock{transform-origin:left center}
+#balance{transform-origin:0 0}
+#park{-webkit-tap-highlight-color:transparent}
+#fairClouds{animation:cloudTrip 16s ease-in-out infinite alternate}
+@keyframes cloudTrip{to{transform:translateX(51px)}}
+#balance:not([transform]){animation:balance 6s ease-in-out infinite;transform-origin:300px 475px}
+@keyframes balance{0%,60%,100%{transform:rotate(0)}18%{transform:rotate(-2.2deg)}33%{transform:rotate(.9deg)}84%{transform:rotate(2.3deg)}}
+#sleepSky path{animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.18}}
+html[data-motion=gentle] #park :is(#fairClouds,#balance,#sleepSky path){animation:none}
+html[data-motion=gentle] #park #tail{animation:softTail 1.75s ease-in-out infinite alternate}
+@keyframes softTail{from{transform:rotate(-3deg)}to{transform:rotate(6deg)}}
+html[data-motion=gentle] #breath{animation-duration:5s}
+#park.walking #garden{display:block;visibility:hidden}
+#park.walking #street{background:#9de4ff}
+.track b{transition:width .22s ease-out}
+@media(max-width:820px){#motionSwitch{right:5px;bottom:4px;padding:6px;font-size:10px}}
+#citySamples svg{width:28%;height:50px}#citySamples{display:flex;justify-content:center;gap:8px}#bay [hidden]{display:none!important}</style>
+</head><body>
+<header><div class="logo"><svg viewBox="0 0 48 48" fill="currentColor"><ellipse cx="6" cy="19" rx="5" ry="7"/><ellipse cx="17" cy="10" rx="6" ry="8"/><ellipse cx="31" cy="10" rx="6" ry="8"/><ellipse cx="42" cy="19" rx="5" ry="7"/><path d="M6 35Q24 3 42 35Q46 48 29 43Q24 41 18 43Q2 48 6 35"/></svg>Pawcall<span>Puppy training club</span></div><button id="visit">3D ↗</button><div id="places" role="group" aria-label="Activities"></div><div id="audienceTitle" hidden>Pip’s live show</div><div class="row tools"><button id="sound" aria-label="Sound effects" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9H7L12 4V20L7 15H3Z"/><path id="mute" d="M16 9l6 6m-6 0 6-6"/><path id="waves" style="display:none" d="M16 9Q19 12 16 15M19 5Q26 12 19 19"/></svg></button><button id="locale">한국어</button><button id="reset">New trainer ↻</button></div></header>
+<section>
+<div id="park">
+<svg id="garden" viewBox="0 0 600 550" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <pattern id="fence" width="44" height="110" patternUnits="userSpaceOnUse"><path d="M3 110V18L21 2L38 18V110Z" fill="#fff4cf" stroke="#debf85" stroke-width="3"/></pattern>
+ <pattern id="grass" width="135" height="72" patternUnits="userSpaceOnUse"><path d="M7 32l6 7 5-10m68 16 5 6 7-6" fill="none" stroke="#78ba56" stroke-linecap="round" stroke-width="4"/><ellipse cx="67" cy="12" rx="12" ry="3" fill="#d1ee88"/></pattern>
+ <g id="daisy"><path d="M0 0q-24-13-26 7 6 15 24 3Q-9 36 9 28Q20 25 11 8Q36 12 27-5Q25-15 10-9Q14-34-1-28Q-14-23 0 0" fill="#fff9df"/><circle cx="3" cy="1" r="8" fill="#ffbd39"/></g>
+</defs>
+<defs>
+<linearGradient id="turf" x2="0" y2="1"><stop stop-color="#d0ee81"/><stop offset="1" stop-color="#83cd5b"/></linearGradient>
+<linearGradient id="fur" x1=".2" y1=".2" x2=".7" y2=".88"><stop stop-color="#ffc05b"/><stop offset=".7" stop-color="#ffa43d"/><stop offset="1" stop-color="#f68733"/></linearGradient>
+<radialGradient id="sunlight"><stop stop-color="#fffbc5"/><stop offset="1" stop-color="#fffbc5" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="498" cy="91" r="163" fill="url(#sunlight)"/>
+<path id="fairClouds" fill="#fffef3" d="M-20 170Q0 132 36 148C44 80 127 102 130 150Q163 145 175 170ZM415 125Q436 94 475 110C487 51 569 63 565 109Q602 99 626 125Z"/>
+<path d="M0 257Q85 143 180 222Q270 153 390 243Q524 146 610 203V370H0" fill="#6ac9a8"/>
+<path d="M-5 273Q26 187 103 255Q178 220 222 295Q351 197 440 277Q532 224 619 273V395H-5" fill="#4bab7e"/>
+<path d="M0 305H600M0 350H600" stroke="#efdaaa" stroke-width="18"/>
+<rect x="0" y="0" width="600" height="110" transform="translate(0 263)" fill="url(#fence)"/>
+<path d="M0 348Q279 316 600 346V570H0" fill="url(#turf)"/>
+<path d="M0 350H600V550H0Z" fill="url(#grass)"/>
+<use href="#daisy" transform="translate(65 429)scale(.57)"/><use href="#daisy" transform="translate(115 472)scale(.38)"/><use href="#daisy" transform="translate(535 390)scale(.35)"/><use href="#daisy" transform="translate(508 507)scale(.72)"/>
+</svg>
+<svg id="puppy" viewBox="0 0 600 550" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Pip, a smiling golden puppy">
+<ellipse id="shadow" cx="300" cy="477" rx="158" ry="25" fill="#37723b" opacity=".32"/>
+<g stroke="#472939" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round">
+<g id="dog"><g id="balance"><g id="breath">
+<path id="tail" d="M366 417C432 333 462 412 477 341Q490 309 510 342C551 441 413 480 366 449Z" fill="#fff3da"/>
+<path d="M192 398C186 281 411 274 410 396Q421 414 421 454Q419 479 370 467H230Q160 483 180 423Z" fill="#cf7336"/>
+<path d="M228 347Q176 435 252 466H351Q423 437 372 340" fill="#fff2ce"/>
+<path d="M219 335Q200 365 237 381Q300 409 369 379Q399 369 379 338" fill="#2967e9"/>
+<circle cx="300" cy="390" r="21" fill="#ffcd30" stroke-width="5"/><path d="M300 381v17m-8-9h16" stroke="#c7731b" stroke-width="4"/>
+<g id="leftPaw"><path d="M225 393Q221 412 213 445C194 485 243 493 267 477Q282 461 270 418" fill="#fff6e2"/>
+<path d="M228 478l3-10m15 14 1-12" stroke-width="4"/>
+</g><g id="neck"><g id="head">
+<g id="earL"><path d="M195 264C138 268 105 163 134 111Q147 80 237 159" fill="#f69738"/><path d="M169 218Q147 176 158 137Q191 143 213 180" fill="#f68c81" stroke-width="4"/></g>
+<g id="earR"><path d="M402 264C467 271 491 154 464 110Q448 84 362 159" fill="#f69738"/><path d="M430 218Q452 176 442 137Q414 144 389 181" fill="#f68c81" stroke-width="4"/></g>
+
+<path d="M142 265C145 182 206 142 272 141L263 121Q279 120 294 135L309 112Q326 119 327 140C391 142 454 178 459 265L466 283L456 284C463 348 382 370 300 370S144 349 143 286L133 284Z" fill="url(#fur)"/>
+<path d="M145 297Q167 267 214 292Q255 317 278 219Q301 131 322 219Q339 312 388 292Q435 268 454 299Q444 366 300 366Q151 365 145 297Z" fill="#fff6e2" stroke="none"/>
+<path d="M209 222q14-15 31-8m118 0q19-7 33 8" stroke-width="9" stroke="#fff2c3" fill="none"/>
+<g id="look"><g id="pupil" fill="#362531" stroke="none">
+<ellipse cx="222" cy="254" rx="19" ry="25"/><ellipse cx="379" cy="254" rx="19" ry="25"/>
+<g fill="white"><circle cx="215" cy="245" r="7"/><circle cx="372" cy="245" r="7"/><circle cx="229" cy="263" r="3"/><circle cx="386" cy="263" r="3"/></g>
+</g>
+</g><path id="tongue" d="M276 297C277 354 326 354 324 296" fill="#ff8088"/>
+<path id="frown" d="M282 317Q300 301 318 317M300 288V308" fill="none"/><path id="smile" d="M267 291Q280 315 300 288Q317 314 334 291" fill="#fff6e2"/>
+<path id="pipNose" d="M284 271Q300 265 316 271Q322 279 300 290Q278 279 284 271" fill="#352532"/>
+<g fill="#f68d71" stroke="none"><ellipse cx="192" cy="285" rx="19" ry="9"/><ellipse cx="409" cy="285" rx="19" ry="9"/></g>
+<g id="happy" stroke-width="8" stroke="#362531" fill="none" opacity="0"><path d="M201 259q21-32 42 0m115 0q21-32 42 0"/></g></g>
+</g><g id="paw"><path d="M373 394Q377 412 384 445C409 485 354 493 332 477Q319 461 330 418" fill="#fff6e2"/>
+<path d="M371 479l-3-10m-14 13-1-12" stroke-width="4"/></g>
+</g>
+</g></g><g id="treat" opacity="0" fill="#f6ad52" stroke-width="5"><path d="M267 302c-17-10-19 10-12 13-8 12 8 22 14 10h58c8 12 21 0 14-10 9-11-6-24-15-13z"/><path d="M285 312h28" stroke="#d0761b"/></g>
+<g id="ball" fill="#ff6540"><circle cx="83" cy="473" r="32"/><path d="M58 454Q92 463 100 500M70 502Q68 475 111 463" stroke="#fff1b6" fill="none" stroke-width="6"/></g>
+<path id="heart" d="M454 176C382 124 445 95 454 129C480 91 526 132 454 176Z" fill="#ff5170" stroke-width="4"/>
+</g></svg>
+<button id="motionSwitch" type="button"></button><div id="effects"></div><div id="thought" hidden></div><div class="status"><span id="speech" role="status">Hi! I’m Pip. Teach me a trick!</span></div>
+</div>
+<div id="day" hidden></div><div id="panel">
+<div class="row"><b id="phase">Training · 1 of 3</b><b id="progress">0 learned</b></div>
+<div id="clock"></div>
+<h1 id="task">Teach me to jump</h1><p id="tip">Draw any sign once. I’ll remember it. Try the dotted line or invent your own.</p>
+<canvas id="pad" aria-label="Draw a cue here with your finger or mouse"></canvas>
+<div id="feedback" hidden><b></b><button id="reward">Give a treat</button></div><div id="podium" hidden></div><nav aria-label="Tricks"></nav><button id="play" disabled>Learn 3 signs to play</button>
+</div><div id="crowd" hidden><h2 id="crowdState">Waiting for a trainer</h2>
+<div id="crowdCues"><div><span id="inputLabel">Your sign</span><svg id="sent" viewBox="0 0 128 100"></svg></div>
+<div><span id="recallLabel">Pip remembers</span><svg id="remembered" viewBox="0 0 128 100"></svg></div></div>
+<h2 id="daily">Daily top 3</h2><div id="dailyList"></div></div></section>
+<footer><label><input type="checkbox" id="save"> <span>Remember my signs on this device</span></label><button id="openScreen">Open crowd screen ↗</button><button id="inspect">Pip’s memory ↗</button></footer>
+<dialog id="memory"><div class="row"><b id="mtitle">Inside Pip’s memory</b><button id="close">Close ×</button></div><p id="detail"></p><svg id="plot" viewBox="0 0 440 220"></svg><p id="explain">Each stroke becomes 32 evenly spaced points. Pip compares all 64 coordinates. This PCA view only illustrates the differences.</p></dialog>
+<dialog id="confirm"><h2></h2><p></p><div class="row"><button id="no">Cancel</button><button id="yes">Confirm</button></div></dialog>
+<style>
+#visit{white-space:nowrap;color:#fff;background:#174cbf;font-size:14px;padding:8px 13px;box-shadow:0 3px #153066}
+.crowd #visit,body.inCity>header,body.inCity>section,body.inCity>footer{display:none}
+body.inCity{overflow:hidden}
+#bay{position:fixed;inset:0;z-index:30;isolation:isolate;overflow:hidden;touch-action:none;color:#18304d;background:#97def5;font-family:"Avenir Next","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;--inset:clamp(13px,2.3vw,38px);--ink:#102c4b}
+#view3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#view3:active{cursor:grabbing}
+#bay button{background:#fffdf2;box-shadow:0 3px 0 #162c4b,0 4px 15px #14224524;color:#17324e;font-size:15px;border:2px solid #172b42;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;min-height:42px;padding:8px 15px;font-weight:850;touch-action:none}
+#bay button:hover{background:#fff1af}
+#bay button:active{translate:0 2px;box-shadow:none}
+#bay button.gold{background:#ffcf41}
+#bay button.blue{background:#1b58df;color:white}
+#bay button.blue:hover{background:#1141ad}
+#bay button:focus-visible{outline:4px solid white;outline-offset:3px}
+#bay button svg{width:23px;height:23px}
+#hud,#zones,#cityActions,#walkPad,#cityGuide,#runCard,#mapWrap,#toast,#friends3,.pupTag{position:absolute;z-index:2}
+#hud{top:var(--inset);left:var(--inset);display:flex;align-items:center;gap:13px}
+#brand{font-size:29px;letter-spacing:-2px;color:white;font-weight:1000;transform:rotate(-4deg);text-shadow:0 3px 0 #123c7e;-webkit-text-stroke:6px #123c7e;paint-order:stroke fill}
+#brand span{display:block;letter-spacing:1px;font-size:12px;text-align:center;color:#ffe379;text-transform:uppercase}
+#count3{background:#112e50ef;color:white;padding:9px 15px;border-radius:17px;display:flex;align-items:center;gap:13px;font-size:17px;box-shadow:0 3px 12px #0018313d}
+#count3 span+span{border-left:1px solid #ffffff52;padding-left:12px}
+#count3 i{font-style:normal;color:#ffdd5d}
+#count3 i:first-child{color:#ff8583}
+#zones{top:var(--inset);right:var(--inset);display:flex;gap:9px}
+#bay #zones button{padding:8px 12px}
+#cityActions{display:flex;gap:9px;right:var(--inset);bottom:calc(var(--inset) + env(safe-area-inset-bottom));align-items:end}
+#bay #cityActions button{min-height:54px;font-size:16px}
+#bay kbd{font:900 13px/21px "Avenir Next",sans-serif;border:1px solid #19365742;min-width:23px;text-align:center;padding:0 4px;background:#1631501a;border-radius:6px}
+#bay .blue kbd{background:#fff3;border-color:#fff7}
+#mapWrap{left:var(--inset);bottom:calc(var(--inset) + env(safe-area-inset-bottom));border-radius:50%;padding:4px;background:#fffdf2;border:3px solid #172b42;box-shadow:0 4px 15px #13273940}
+#map3{display:block;width:clamp(114px,12.3vw,174px);aspect-ratio:1;border-radius:50%}
+#cityGuide{left:var(--inset);top:calc(var(--inset) + 72px);color:white;max-width:360px;font-size:16px;line-height:1.38;text-shadow:0 2px 4px #061e3e;pointer-events:none}
+#quest3{background:#102c4bd9;border-radius:0 12px 12px 0;border-left:4px solid #ffcf41;padding:8px 13px;display:inline-block;font-weight:750}
+#controls3{font-size:13px;background:#102c4bc9;margin-top:6px;padding:6px 10px;border-radius:10px;width:fit-content}
+#toast{pointer-events:none;left:50%;top:22%;transform:translateX(-50%);background:#fffef4;border-radius:20px;border:2px solid #102c4b;box-shadow:0 4px #102c4b;padding:10px 16px;font-size:18px;text-align:center;max-width:78%;width:max-content}
+#toast[data-risk="true"]{background:#ffce5c}
+.pupTag{pointer-events:none;top:0;left:0;color:white;font-weight:900;letter-spacing:.2px;background:#173453de;padding:4px 9px;font-size:13px;border:2px solid #fff8;border-radius:15px;will-change:transform}
+.pupTag:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-7px;border:5px solid transparent;border-top-color:#173453}
+.pupTag.met{background:#167c6c}
+#walkPad{width:110px;height:110px;bottom:24px;left:24px;border:3px solid #fff9;border-radius:50%;background:#16396340;display:none;align-items:center;justify-content:center}
+#walkPad i{width:48px;height:48px;border-radius:50%;background:#fff9de;box-shadow:0 3px 7px #233a5440;pointer-events:none}
+#runCard{top:calc(var(--inset) + 61px);right:var(--inset);text-align:right;font-size:14px}
+#runCard small{display:block;margin-top:5px;padding:3px 9px;color:white;text-shadow:0 1px 3px #102c4b;background:#173453cf;border-radius:12px}
+#runTime{display:block;font-size:26px;color:#fff;background:#14305a;padding:6px 19px;border-radius:19px}
+#bayBox{background:#fffdf0;box-shadow:0 7px #132b48;padding:24px;width:min(444px,93vw);text-align:center;overflow:auto}
+#bayBox h2{margin:0;font-size:26px}
+#bayBox p{min-height:0;font-weight:650}
+#bayBox button{margin:5px}
+#bayBox #citySign{background:#eff6ff;display:block;width:100%;height:180px;border-radius:16px;border:2px dashed #89a8cd;touch-action:none}
+#cityHelp{font-size:15px;line-height:1.7;white-space:pre-line}
+#bay .cityRank{display:flex;justify-content:space-between;padding:7px 12px;margin-bottom:5px;border-radius:10px;background:#ffecac}
+#bay button:disabled{opacity:.7}
+@media(max-width:1100px){header{flex-wrap:wrap}#visit{padding:7px 9px}}
+@media(pointer:coarse),(max-width:820px){
+ #walkPad{display:flex}#mapWrap{left:auto;right:var(--inset);top:calc(var(--inset) + 106px);bottom:auto}#map3{width:96px}
+ #bay kbd{display:none}
+ #bay #cityActions button{padding:8px 11px;font-size:14px;min-height:48px}
+}
+@media(max-width:680px){
+ #brand{font-size:19px;-webkit-text-stroke:4px #123c7e}#brand span{font-size:9px}
+ #hud{gap:8px}#count3{font-size:13px;gap:6px;padding:7px 9px}#count3 span+span{padding-left:6px}
+ #zones{gap:4px}
+ #bay #zones button,#bay #runCard button{font-size:12px;min-height:33px;padding:6px 8px;border-radius:12px}
+ #bay #zones button svg{width:17px;height:17px}
+ #cityGuide{top:62px;font-size:13px;max-width:55vw}#quest3{padding:6px 9px}
+ #controls3{display:none}
+ #runCard{top:60px}#runCard small{display:none}
+ #mapWrap{top:110px;padding:2px;border-width:2px}#map3{width:76px}
+ #cityActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;bottom:22px}
+ #bay #cityActions button{font-size:13px;padding:8px;min-height:45px;border-radius:13px}
+ #walkPad{left:15px;bottom:23px;width:100px;height:100px}
+ #toast{top:29%;font-size:14px}
+ #bay #zones #bayLang{display:none}
+ #runTime{font-size:17px;padding:5px 8px}
+}
+@media(max-height:520px){
+ #mapWrap,#controls3,#runCard small{display:none}
+ #cityGuide{top:63px;max-width:44vw;font-size:12px}#quest3{padding:4px 9px}
+ #walkPad{width:85px;height:85px;left:15px;bottom:13px}#walkPad i{width:38px;height:38px}
+ #cityActions{bottom:12px;display:flex}#bay #cityActions button{font-size:13px;min-height:38px;padding:6px}
+ #toast{top:26%;font-size:13px}
+ #runCard{top:64px}
+}
+#citySamples svg{width:28%;height:50px}#citySamples{display:flex;justify-content:center;gap:8px}#bay [hidden]{display:none!important}</style>
+<style>
+#zones,#runCard,#hud,#cityActions{z-index:4}
+#bay .pupTag{z-index:1}
+@media(max-width:440px){#count3{gap:5px;font-size:12px}#bay #zones button{min-height:32px;padding:4px 7px}#hud{gap:8px}#bay #brand{font-size:19px}#bay #brand span{font-size:8px}}
+@media(max-width:370px){#brand{display:none}.tools{gap:0}#visit{font-size:11px;padding:5px}#locale,#reset{font-size:11px;padding:6px 4px}}
+@media(max-width:840px){#visit{font-size:12px}#places{width:100%;order:4}}
+@media(max-height:520px){#mapWrap{display:none}#cityGuide{pointer-events:none}}
+@media(max-width:1024px) and (min-width:821px){.logo{font-size:22px}.logo svg{width:22px}#visit{font-size:12px}#places button{padding:7px;font-size:13px}#places svg{width:21px}.tools{gap:1px}#reset,#locale{font-size:13px;padding:7px}}
+#bay #nose3{pointer-events:auto;display:inline-flex;margin-left:6px;background:#b6f5ff;min-height:36px;padding:5px 11px;font-size:14px;border-radius:12px}
+#bay #nose3:before{content:'R';font-size:12px;background:#0c3656;color:white;border-radius:5px;padding:1px 4px}
+@media(max-width:840px),(pointer:coarse){
+ #bay #nose3{display:flex;margin:5px 0 0;font-size:12px;padding:4px 10px;min-height:32px}
+ #bay #nose3:before{display:none}
+}
+#bay #story3{background:#184ea9;color:#fff9e7}
+#bay #viewMode{background:#fff0b4}
+#bay #chapter,#bearing,#viewMode{display:none}
+#bay.story #chapter{display:block;color:#ffdc72}
+#bay.story #count3 span,#bay.story #runCard{display:none}
+#bay.story #cityGuide{max-width:min(510px,60vw)}
+#bay.story #bearing{display:inline-grid;place-items:center;background:#ffce47;color:#102d48;width:34px;height:34px;border:2px solid #15335a;border-radius:50%;font-size:23px;vertical-align:middle}
+#bay.story #viewMode{display:inline-flex}
+#storyLine,#want3,#tension{position:absolute;left:50%;transform:translateX(-50%);z-index:6;line-height:1.5;text-align:center}
+#storyLine,#want3{bottom:128px;width:max-content;max-width:min(64vw,720px);background:#0b2649ee;border-radius:15px;padding:13px 22px;color:#fff5d8;font-size:17px;border:1px solid #fff8;pointer-events:none;box-shadow:0 5px 24px #00162f44}
+#want3{background:#fff2ce;color:#15385d;border:2px solid #17375b}
+#bay #tension{bottom:5%;width:min(470px,93vw);background:#102f51f5;color:white;border-radius:22px;border:2px solid #fff9de;padding:16px;box-shadow:0 7px 24px #0d263c55}
+#tension header{display:flex;justify-content:space-between;align-items:center;gap:7px;color:white;margin:0;padding:0;width:auto}
+#tugClock{color:#ffde70;font-size:19px}
+#tugTip{font-size:14px;color:#cfeafa}
+#tension .track{position:relative;background:linear-gradient(90deg,#41dcc8 50%,#ffc34d 50%);border-radius:6px;height:8px;margin:15px 0}
+#tugPin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:white;border:3px solid #0c2946;transition:left .1s}
+#tugTime{background:#ffffdb;height:3px;transform-origin:left;margin-top:14px}
+#tension .sides{display:flex;gap:8px;margin-top:9px}
+#bay #tension button{flex:1;min-width:0;gap:6px;user-select:none;touch-action:manipulation;padding:10px 4px}
+#bay #tension #hold3{background:#66e6d0}
+#bay #tension #pull3{background:#ffcd60}
+#bay #tension kbd{display:inline-block;font-size:17px}
+#bay.bracing>:not(#view3,#tension,#hud),#bay.finale>:not(#view3,#bayBox,#storyLine,#epilogue),#bay.cutscene>:not(#view3,#storyLine){display:none!important}
+#bay.bracing #view3,#bay.finale #view3{pointer-events:none}
+.stages{display:flex;gap:5px;justify-content:center;margin:12px 0}
+.stages i{width:32px;height:7px;border-radius:7px;background:#d2dcdf}
+.stages .lit{background:#168e91}
+@media(max-width:960px){
+ #bay #zones button{padding:5px 9px;min-height:36px;font-size:13px}
+ #bay #brand{display:none}
+ #storyLine,#want3{bottom:140px;font-size:14px;max-width:88vw;padding:9px 13px}
+}
+@media(max-width:680px){
+ #bay.story #cityGuide{max-width:68vw}
+ #bay.story #mapWrap{top:62px}
+ #bay.story #quest3{display:block}
+ #bay.story #bearing,#bay.story #nose3{display:inline-flex;align-items:center;margin:5px 6px 0 0;vertical-align:middle}
+ #bay.story #bearing{justify-content:center}
+ #bay #zones{gap:3px}
+ #bay #zones button{font-size:11px;padding:4px 6px;min-height:32px}
+ #bay #count3{padding:6px;gap:3px}
+ #bay #count3 span+span{padding-left:3px}
+ #bay #tension{padding:11px;font-size:13px}
+ #bay #tension button{font-size:13px}
+ #bay.story #cityActions{display:flex;flex-wrap:wrap;max-width:52vw;justify-content:end}
+ #bay.story #cityActions button{padding:6px 9px}
+}
+@media(max-width:420px){
+ #bay:not(.story) #count3 #friendsCount{display:none}
+ #bay.story #count3{font-size:11px}
+ #bay #tension button{gap:3px}
+}
+@media(max-height:520px){
+ #bay #tension{bottom:6px;padding:8px 13px;width:min(385px,94vw)}
+ #tension .track{margin:8px 0}
+ #tugTip,#tugTime{display:none}
+ #bay #tension button{padding:4px}
+ #storyLine,#want3{bottom:100px;font-size:13px;max-width:67vw;padding:6px 11px}
+ #bay.story #cityGuide{max-width:56vw}
+}
+#bay:has(#bayBox[open] .stages)>:not(#view3,#bayBox){display:none!important}
+#bayBox:has(.stages){margin:auto auto auto 6vw;border-radius:24px;background:#0a2545eb;border:1px solid #fff6;color:white;text-align:left;padding:28px;box-shadow:0 12px 45px #17143242}
+#bayBox:has(.stages)::backdrop{background:linear-gradient(90deg,#12274b66,transparent 65%)}
+#bayBox:has(.stages) #cityTitle{font-size:32px;color:#ffde7a}
+#bayBox:has(.stages) #cityTitle:before{content:"PAWCALL   /   SUNPAW BAY";display:block;font-size:12px;color:#aef6f2;letter-spacing:2px;margin-bottom:10px}
+#bayBox:has(.stages) #cityHelp{color:white;word-break:keep-all}
+#bayBox:has(.stages) .stages{justify-content:start}
+#bayBox:has(.stages) .stages i:not(.lit){background:#ffffff55}
+#bayBox:has(.stages) #cityBtns{display:flex;flex-wrap:wrap}
+@media(max-width:850px),(max-aspect-ratio:1.12){
+ #bayBox:has(.stages){margin:auto auto 3vh;padding:15px}
+ #bayBox:has(.stages) #cityTitle{font-size:22px}
+ #bayBox:has(.stages) #cityHelp{font-size:13px;line-height:1.45}
+ #bayBox:has(.stages) button{font-size:13px;padding:5px 9px}
+}
+#bay #tension{width:min(510px,95vw);bottom:max(12px,3.4vh);padding:12px 16px;background:#102448f5}
+#bay #tension #beatSound{flex:none;min-height:28px;padding:3px 8px;font-size:12px;background:#294a71;border:1px solid #aec8de;color:#fff;box-shadow:none}
+#tugName{margin-right:auto;font-size:14px}#tugClock{min-width:58px;white-space:nowrap;font-size:16px}
+#tension .track{margin:8px 0 4px;height:43px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#254169 8%,#306694 18%,#254169 28%,#152f57)}
+#tension .track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #bdd6fd82}
+#beatNotes i,#tugPin{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;color:#142948;background:#fff9da;display:grid;place-items:center;font:900 17px/1 system-ui;width:28px;height:28px}
+#beatNotes [data-key="J"]{background:#63eed3}#beatNotes [data-key="K"]{background:#ffcc4a}
+#beatNotes i:is([data-grade=wrong],[data-grade=early],[data-grade=miss]){background:#fa7286}
+#tugPin{left:18%;width:39px;height:39px;transition:none;border:3px solid white;background:none}
+#tugPin.hit{box-shadow:0 0 14px 5px #ffe37891;border-color:#ffdf58}
+#tugTip[data-grade=hit]{color:#70ffdd}#tugTip[data-grade=miss]{color:#ff9bac}
+#bay #tension button.cue{outline:2px solid white;outline-offset:1px}#tugTime{background:#6ee6d4;margin-top:10px}
+@media(max-width:540px){#bay #tension{padding:9px}#tugTip,#tugName{font-size:12px}#tugClock{min-width:42px;font-size:13px}#tension header{gap:4px}}
+@media(max-height:540px){#bay #tension{bottom:6px;padding:4px 10px;width:min(450px,96vw)}#tension .sides{margin:3px 0}#tension .track{margin:2px 0;height:35px}#tugPin{width:33px;height:33px}#beatNotes i{width:23px;height:23px}#bay #tension button{min-height:32px}#tugTip{display:block;font-size:12px}}
+#bay.story #chapter{display:block;background:transparent;color:#ffe68d;box-shadow:none;border:none;padding:0;min-height:23px;font-size:15px}
+#bay.story #map3{cursor:pointer}
+#bay.story #cityGuide{max-width:min(58vw,525px)}
+#bay.story #storyLine{word-break:keep-all;max-width:min(69vw,675px);bottom:110px}
+#bay.finale #storyLine,#bay.cutscene #storyLine{bottom:5%;width:max-content;max-width:91vw;padding:10px 20px;background:#1e2334d6}
+#bay.finale:has(#epilogue:not([hidden])) #storyLine{bottom:auto;top:4%}
+#epilogue{position:absolute;bottom:max(2%,13px);left:50%;transform:translateX(-50%);color:white;text-align:center;width:max-content;max-width:97%;border:1px solid #fff8;border-radius:19px;padding:12px 24px 15px;background:#162840e8}
+#epilogue strong{display:block;margin-bottom:10px;font-size:17px;color:#ffdb81}
+#epilogue div{display:flex;gap:8px;justify-content:center}
+#bayBox:has(.journal){padding:18px 22px}
+#bayBox .journal{display:grid;gap:6px;margin:10px 0}
+#bayBox .journal button{margin:0;display:flex;justify-content:space-between;box-shadow:none;border:1px solid #26456a29;border-radius:11px;background:#e0f2ec;min-height:35px;padding:6px 11px}
+#bayBox .journal button.here{background:#ffdb7d}#bayBox .journal button:disabled{background:#e0e3e8;opacity:.74}
+#bayBox .journal button span{flex:1;text-align:left}#bayBox .journal b{color:#19467d}
+#bayBox .journal button:not(:disabled):hover{background:#ffe698}
+#bayBox:has(.journal){width:min(465px,95vw);padding:17px 22px;max-height:94dvh}
+#bayBox:has(.journal) #cityHelp{font-size:13px;line-height:1.5;word-break:keep-all}
+#bayBox .mail{display:flex;align-items:center;gap:7px;padding:9px 0;flex-wrap:wrap;justify-content:center;border-block:1px dashed #b99975;color:#835034}
+#bayBox .stamps{display:flex;gap:4px;justify-content:center}
+#bayBox .stamps button{display:block;width:min(10vw,42px);height:min(8vw,34px);border-radius:4px;box-shadow:0 2px #e3c8a4;padding:0;margin:0;border:1px dashed #bb9e79;color:#885635;font-size:12px;background:#fff3de;overflow:hidden}
+#bayBox .stamp:enabled{border:1px solid #907858;transform:rotate(-4deg)}
+#bayBox .stamp:enabled:nth-child(even){transform:rotate(4deg)}
+#bayBox .stamp canvas{width:100%;height:100%;object-fit:cover}
+#bayBox #sideTrail{display:block;width:100%;border-radius:12px;background:#92365c;color:white;margin:10px 0;padding:9px;font-size:15px}
+#bayBox .letter{text-align:left;background:#fff6db;border:1px solid #cba072;padding:11px 14px 14px;border-radius:10px;line-height:1.54;color:#753d38;margin:12px auto}
+#bayBox .letter canvas{display:block;width:100%;height:auto}
+#bayBox .letter p{word-break:keep-all;font-size:16px;line-height:1.65;color:#3a4150}
+#bayBox .letter b{display:block;text-align:right}
+#bayBox:has(.letter) #cityHelp{margin:0;color:#a55246;font-size:14px}
+@media(max-width:500px),(max-height:680px){
+ #bayBox:has(.journal){padding:11px}
+ #bayBox:has(.journal) #cityTitle{font-size:20px}
+ #bayBox:has(.journal) .journal{gap:4px}
+ #bayBox .journal button{padding:5px 8px;font-size:14px}
+ #bayBox .mail{padding:5px;font-size:14px}
+ #bayBox .letter p{font-size:14px}
+}
+@media(max-width:880px){
+ #bay.story #brand{display:none}#bay.story #chapter{font-size:13px}
+ #bay.story #storyLine{max-width:87vw;bottom:149px}
+ #bay.story #cityGuide{max-width:66vw}
+}
+@media(max-width:560px){
+ #bay.story #count3{padding:3px 7px;border-radius:11px}
+ #bay.story #chapter{font-size:11px;min-height:25px}
+ #bay.story #storyLine{font-size:13px;bottom:146px}
+ #bay #epilogue{padding:10px}#bay #epilogue button{padding:5px 8px;font-size:12px}
+}
+@media(max-width:384px){
+ #bay.story #chapter{max-width:102px;line-height:1.16;white-space:normal}
+ #bay.story #zones button{font-size:10px;padding:4px 5px}
+}
+@media(max-height:520px){
+ #bay.story #storyLine{bottom:72px;font-size:12px;max-width:74vw;padding:6px 12px}
+ #bay.finale #storyLine,#bay.cutscene #storyLine{bottom:10px}
+ #bay #epilogue{bottom:5px;padding:7px 11px}#epilogue strong{display:none}
+ #bay #epilogue button{font-size:12px;min-height:29px;padding:3px 10px}
+}
+#bay #buddy3,#bay #games3{display:inline-flex;pointer-events:auto;background:#ffdb74;min-height:35px;font-size:14px;padding:5px 10px;margin:6px 0 0 5px}
+#bay #bayBox:has(#print3){width:min(91vw,92vh,740px);padding:16px 17px}
+#bayBox:has(#print3) #cityHelp{display:none}
+#bay #print3{display:block;width:100%;margin:14px 0;box-shadow:0 2px 14px #11378436;transform:rotate(-.9deg)}
+#bayBox:has(#print3) :is(#cityContent,#cityBtns,#photoButtons){display:contents}
+#bayBox:has(#print3) button{font-size:14px;padding:7px 10px;min-height:38px;margin:4px 3px}
+@media(max-height:520px){
+ #bay #bayBox:has(#print3){width:min(96vw,110vh);padding:7px 12px}
+ #bayBox:has(#print3) #cityTitle{display:none}
+ #bay #print3{margin:4px 0}
+ #bay #bayBox:has(#print3) button{font-size:12px;min-height:31px;padding:5px;margin:4px 2px}
+}
+#bay #inviteList{display:grid;gap:8px;margin-bottom:13px}
+#bay #inviteList button{display:flex;background:#e6f3fa;margin:0;text-align:left;justify-content:start;border-width:1.5px;padding:11px 13px;gap:12px}
+#bay #inviteList button:hover{background:#fff2ac}
+#inviteList button b{background:#194fa0;color:#fff;width:2.3em;flex:none;text-align:center;padding:.53em 0;border-radius:50%}
+#inviteList button:nth-child(2) b{background:#a63a60}
+#inviteList button:nth-child(3) b{background:#127869}
+#inviteList small{display:block;margin-top:4px;font-weight:650;font-size:13px}
+#bay[data-outing]>:not(#view3,#outingUI,#cityActions,#walkPad,#toast,#bayBox){display:none!important}
+#bay[data-outing] #cityActions>*:not(#jump3),#bay[data-outing="1"] #cityActions{display:none!important}
+#bay[data-outing]:not([data-outing="1"]) #cityActions{display:flex}
+#outingUI{position:absolute;inset:0;z-index:3;pointer-events:none}
+#outingUI button{pointer-events:auto}
+#quitOuting,#shellActions{position:absolute;right:var(--inset)}
+#quitOuting{top:var(--inset)}
+#shellActions{display:flex;gap:8px;bottom:calc(var(--inset) + env(safe-area-inset-bottom))}
+#outingHUD{position:absolute;background:#0f284def;border:2px solid #fff7;padding:12px 17px;top:var(--inset);left:var(--inset);border-radius:21px;color:white}
+#outingName{color:#ffda67}
+#outingScore{margin-left:12px;font-variant-numeric:tabular-nums}
+#outingArrow{display:inline-grid;place-items:center;background:#39e2c8;color:#142948;width:25px;line-height:25px;border-radius:50%;margin:5px 7px 0 0}
+#bay[data-outing] #toast{z-index:4}
+@media(max-width:840px),(pointer:coarse){
+ #bay #buddy3,#bay #games3,#bay #nose3{display:inline-flex;vertical-align:top;font-size:12px;margin:5px 3px 0 0;min-height:32px;padding:5px 7px}
+ #bay #buddy3 kbd,#bay #games3 kbd{display:none}
+ #bay #outingUI button{padding:8px 11px;font-size:13px}
+ #outingHUD{font-size:13px;padding:9px 11px;max-width:61vw;line-height:1.55}
+ #outingTask{font-size:12px}
+ #outingScore{margin-left:6px}
+ #bay #shellActions button{min-height:48px}
+}
+@media(max-height:520px){#bay[data-outing] #toast{top:32%}#bay #inviteList button{padding:5px 9px}}
+</style><main id="bay" hidden>
+<canvas id="view3" aria-label="Pawcall 3D"></canvas>
+<div id="hud"><div id="brand">Pawcall<span>Sunpaw Bay</span></div><div id="count3"><span><i>♥</i> <b id="health3">100</b></span><span><i>★</i> <b id="stars3">0</b></span><span id="friendsCount">0 / 3</span><button id="chapter" aria-keyshortcuts="M"></button></div></div>
+<div id="zones"><button id="menu3" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9v10h-7v-7H9v7H2Z"/></svg></button><button id="bayLang"></button><button id="story3"></button><button id="viewMode" hidden></button><button id="toClub"></button><button id="help3">?</button><button id="reset3">↻</button></div>
+<div id="cityGuide"><div id="quest3"></div><b id="bearing" aria-hidden="true">↑</b><button id="nose3" aria-keyshortcuts="R"></button><button id="buddy3" aria-keyshortcuts="B" hidden></button><button id="games3" aria-keyshortcuts="G" hidden></button><div id="controls3"></div></div>
+<div id="runCard"><button class="gold" id="race3"></button><div id="runTime" hidden></div><small id="best3"></small></div>
+<div id="mapWrap"><canvas id="map3" width="336" height="336"></canvas></div>
+<div id="walkPad"><i></i></div>
+<div id="cityActions"><button id="sign3"></button><button id="fetch3"></button><button id="jump3" class="blue"></button><button id="meet3" class="gold"></button></div>
+<div id="outingUI" hidden>
+ <div id="outingHUD"><strong id="outingName"></strong><span id="outingScore"></span>
+ <div><b id="outingArrow">↑</b><span id="outingTask"></span></div></div>
+ <button id="quitOuting"></button>
+ <div id="shellActions"><button id="pearl3"></button><button class="gold" id="dig3"></button></div>
+</div>
+<div id="toast" role="status" hidden></div>
+<div role="status" hidden id="storyLine"></div><div id="want3" hidden></div>
+<div id="tension" role="group" hidden>
+<header><strong id="tugName"></strong><button id="beatSound"></button><b id="tugClock"></b></header>
+<div class="track" aria-hidden="true"><div id="beatNotes"></div><i id="tugPin"></i></div>
+<div id="tugTip"></div>
+<div class="sides">
+<button id="hold3"><kbd>J</kbd><span></span><b></b></button>
+<button id="pull3"><kbd>K</kbd><span></span><b></b></button></div>
+<div id="tugTime"></div></div>
+<div id="epilogue" hidden><strong id="homeTitle"></strong><div><button id="homePet" class="gold"></button><button id="homeMap"></button><button id="homeExit"></button></div></div>
+<dialog id="bayBox"><h2 id="cityTitle"></h2><p id="cityHelp"></p><div id="cityContent"></div><div id="cityBtns"></div></dialog>
+</main>
+
+<div id="mainMenu" role="main" hidden>
+  <div id="menuLogo" aria-label="Pawcall · Sunpaw Bay" role="heading" aria-level="1">
+    <div><svg viewBox="0 0 56 55" aria-hidden="true"><g fill="#ffcc39" stroke="#122b4e" stroke-width="3.2"><ellipse cx="8" cy="20" rx="6" ry="8" transform="rotate(-19 8 20)"/><ellipse cx="20" cy="11" rx="6.5" ry="9"/><ellipse cx="36" cy="11" rx="6.5" ry="9"/><ellipse cx="48" cy="20" rx="6" ry="8" transform="rotate(19 48 20)"/><path d="M7 41Q8 34 21 25Q28 19 35 25Q48 34 49 41Q50 54 37 50Q28 46 19 50Q6 54 7 41Z"/></g></svg>Pawcall</div>
+    <span>Sunpaw Bay</span>
+  </div>
+  <nav id="modeList">
+    <button id="playStory" aria-keyshortcuts="1">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10Q14 6 24 13Q34 6 44 10V38Q34 34 24 41Q14 34 4 38Z" fill="#fff8db"/><path d="M24 13v28M10 18l8 1.7M10 25l8 1.7"/><path d="M31 8V25l4-3 4 2V7Z" fill="#ff7259"/></svg>
+      <span><strong></strong><small></small></span>
+    </button>
+    <button id="playWalk" aria-keyshortcuts="2">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#62e0c3"/><circle cx="24" cy="24" r="14" fill="#e6fff6" stroke="none"/><path d="M15 34l5-14 13-6-5 14Z" fill="#fff9e8"/><path d="M20 20l13-6-5 14Z" fill="#fa7558"/></svg>
+      <span><strong></strong><small></small></span>
+    </button>
+    <button id="playRush" aria-keyshortcuts="3">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5H38L28 20h13L14 44l5-17H7Z" fill="#ffaa38"/><path d="M5 13h5M4 36h6M36 36h6"/></svg>
+      <span><strong></strong><small></small></span>
+    </button>
+  </nav>
+  <button id="menuLang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span></button>
+  <div id="menuKeys"><kbd>↑</kbd><kbd>↓</kbd><span></span><kbd>Enter</kbd><span></span></div>
+  <div id="noGL" hidden><p></p><button></button></div>
+</div>
+<script type="application/json" id="packedRush">null</script>
+<script src="memory.js"></script><script src="club.js"></script><script src="game.js"></script><script src="motion.js"></script><script src="puppet.js"></script><script src="walk.js"></script><script src="playground.js"></script><script src="life.js"></script><script src="audience.js"></script><script src="vendor/three.min.js"></script><script src="pip_mesh.js"></script><script src="coat.js"></script><script src="faces.js"></script><script src="coast.js"></script><script src="seaside.js"></script><script src="gardens.js"></script><script src="harbor.js"></script><script src="walker.js"></script><script src="rhythm.js"></script><script src="leash.js"></script><script src="scenery_mesh.js"></script><script src="scenery.js"></script><script src="atlas.js"></script><script src="home.js"></script><script src="postcards.js"></script><script src="story.js"></script><script src="lens.js"></script><script src="rush_logic.js"></script><script src="outings.js"></script><script src="menu.js"></script><script src="city.js"></script></body></html>

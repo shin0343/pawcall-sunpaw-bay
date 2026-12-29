@@ -1,0 +1,31 @@
+##teamcity[enteredTheMatrix timestamp='2026-12-27T00:12:48.784']
+##teamcity[testCount timestamp='2026-12-27T00:12:48.805' count='6']
+##teamcity[testSuiteStarted timestamp='2026-12-27T00:12:48.806' locationHint='python<$PROJECT_DIR$>://test_entry' name='test_entry' nodeId='1' parentNodeId='0']
+##teamcity[testSuiteStarted timestamp='2026-12-27T00:12:48.807' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease' name='BoothRelease' nodeId='2' parentNodeId='1']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.807' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_cli_build_is_reproducible' name='test_cli_build_is_reproducible' nodeId='3' parentNodeId='2']
+##teamcity[testStdOut timestamp='2026-12-27T00:12:48.833' flowId='test_entry.BoothRelease.test_cli_build_is_reproducible' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_cli_build_is_reproducible' name='test_cli_build_is_reproducible' nodeId='3' out='Wrote 2166528 bytes to rush test with spaces.html|n' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.859' duration='53' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_cli_build_is_reproducible' name='test_cli_build_is_reproducible' nodeId='3' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.860' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_game_rules_in_node' name='test_game_rules_in_node' nodeId='4' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.938' duration='78' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_game_rules_in_node' name='test_game_rules_in_node' nodeId='4' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.939' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script' name='test_reject_broken_script' nodeId='5' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.940' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script.' name='(bad=|'|')' nodeId='6' parentNodeId='5']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.940' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script.' name='(bad=|'|')' nodeId='6' parentNodeId='5']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.940' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script.' name='(bad=|'alert("</SCRIPT>")|')' nodeId='7' parentNodeId='5']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.941' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script.' name='(bad=|'alert("</SCRIPT>")|')' nodeId='7' parentNodeId='5']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.941' duration='2' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_broken_script' name='test_reject_broken_script' nodeId='5' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.941' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_missing_or_reordered_scripts' name='test_reject_missing_or_reordered_scripts' nodeId='8' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.942' duration='0' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_missing_or_reordered_scripts' name='test_reject_missing_or_reordered_scripts' nodeId='8' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.942' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_remote_artwork' name='test_reject_remote_artwork' nodeId='9' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.943' duration='0' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_reject_remote_artwork' name='test_reject_remote_artwork' nodeId='9' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-27T00:12:48.943' captureStandardOutput='true' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_standalone_release' name='test_standalone_release' nodeId='10' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-27T00:12:48.997' duration='53' locationHint='python<$PROJECT_DIR$>://test_entry.BoothRelease.test_standalone_release' name='test_standalone_release' nodeId='10' parentNodeId='2']
+
+
+Ran 6 tests in 0.192s
+
+OK
+##teamcity[testSuiteFinished timestamp='2026-12-27T00:12:48.998' name='test_entry.BoothRelease' nodeId='2' parentNodeId='1']
+##teamcity[testSuiteFinished timestamp='2026-12-27T00:12:48.998' name='test_entry' nodeId='1' parentNodeId='0']
+Launching unittests with arguments python -m unittest $PROJECT_DIR$/test_entry.py in $PROJECT_DIR$
+
+Wrote XML report to $PROJECT_DIR$/../.qa/entry/rush.xml

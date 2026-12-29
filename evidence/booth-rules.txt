@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: every ordering of three distinct tricks gives exactly one finale and a fresh set
+ok 1 - every ordering of three distinct tricks gives exactly one finale and a fresh set
+  ---
+  duration_ms: 1.779792
+  type: 'test'
+  ...
+# Subtest: an unranked, unrepeated, unknown or house sign cannot contribute
+ok 2 - an unranked, unrepeated, unknown or house sign cannot contribute
+  ---
+  duration_ms: 0.594666
+  type: 'test'
+  ...
+# Subtest: relay storage is defensive, compatible with older boards and isolated by date
+ok 3 - relay storage is defensive, compatible with older boards and isolated by date
+  ---
+  duration_ms: 0.203292
+  type: 'test'
+  ...
+# Subtest: staff marks a played run at most once, with no automatic first-time claims
+ok 4 - staff marks a played run at most once, with no automatic first-time claims
+  ---
+  duration_ms: 0.1695
+  type: 'test'
+  ...
+# Subtest: idle, aborted and interrupted sequences cannot fabricate handoffs or observations
+ok 5 - idle, aborted and interrupted sequences cannot fabricate handoffs or observations
+  ---
+  duration_ms: 0.119875
+  type: 'test'
+  ...
+# Subtest: handoff clock includes gaps and retains a bounded median window
+ok 6 - handoff clock includes gaps and retains a bounded median window
+  ---
+  duration_ms: 0.526
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33.870917

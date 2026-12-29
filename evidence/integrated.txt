@@ -1,0 +1,61 @@
+Pawcall integrated entry, December 28, 2026
+WebGL, offline Chromium, isolated browser profiles, scripted inputs.
+Captured HTML SHA-256 ea5b07b1319f14a2ede3212e1c9c4e9464f888e8944ef411ae6924325700028f
+
+English Story capture
+Mission 1 region 0
+Mission 2 region 0
+Rhythm jjkkjk 6 6
+Mission 3 region 0
+Mission 4 region 1
+Mission 5 region 1
+Mission 6 region 1
+Mission 7 region 1
+Mission 8 region 2
+Mission 9 region 2
+Rhythm jkkjjkjk 8 8
+Mission 10 region 2
+Mission 11 region 2
+Mission 12 region 3
+Friend joined on mission 12
+Mission 13 region 3
+Friend joined on mission 13
+Mission 14 region 3
+Mission 15 region 4
+Mission 16 region 4
+Friend joined on mission 16
+Mission 17 region 4
+Mission 18 region 5
+Friend joined on mission 18
+Mission 19 region 5
+Epilogue region 5
+Reunion and home screen reached. Four memories checked.
+
+Free walk capture
+Won 1 walk restored 1 40
+Won 2 walk restored 1 40
+PASS three different group photos and download, walk restored
+Won 3 walk restored 1 40
+
+Pack Rush capture
+Leg 1 3190 pts
+Leg 2 3665 pts
+start 108.78
+end 153.79
+19/20 taps · 4/4 holds · 240 ms median · Trick +300 4070 pts
+again 161.14
+fresh 161.32
+echo-result 194.41
+
+Menu and walk regression on the three-mode release
+The Pack Rush round below uses a controlled clock.
+Menu, keyboard, touch, language, play, reload and checkpoint 2/19 passed
+Pack Rush, 45s simulated, all inputs, menu best and re-entry passed 20/20 taps · 4/4 holds · 220 ms median · trick +300 4570
+WebGL/storage fallback and offline checks passed
+PASS timeout, no free stamp, retry and Escape
+Won 1 walk restored 1 40
+PASS shell hints follow camera rotation
+Won 2 walk restored 1 40
+PASS three different group photos and download, walk restored
+Won 3 walk restored 1 40
+PASS 3 activities, stamps, touch, keyboard, exit, menu, reload, storage enabled

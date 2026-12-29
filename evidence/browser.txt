@@ -1,0 +1,17 @@
+chromium 156.0.8078.4
+Renderer WebGL
+PASS two complete 45s games at 220ms input latency, touch, mouse, keyboard, second display, handoff, auto-return, score 4570
+PASS persisted score, unattended exclusion and hidden-tab cancellation
+10 accelerated handoffs
+20 accelerated handoffs
+30 accelerated handoffs
+40 accelerated handoffs
+50 accelerated handoffs
+60 accelerated handoffs
+70 accelerated handoffs
+80 accelerated handoffs
+90 accelerated handoffs
+100 accelerated handoffs
+PASS 100 accelerated handoffs without reload, top five, stable score after soak, viewport checks [(1280, 720), (320, 568), (390, 844), (844, 390), (640, 360), (1024, 768), (1920, 1080)]
+PASS midnight crossover, denied popup, disabled storage and illustrated mode
+PASS zero external requests and zero uncaught page errors

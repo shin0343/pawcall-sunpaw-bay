@@ -1,6 +1,6 @@
 # Pawcall · Sunpaw Bay
 
-[Play Pawcall in your browser](https://pawcall-sunpaw-bay.pages.dev/) · [Watch the 2:57 gameplay demo on YouTube](https://www.youtube.com/watch?v=Viz33Jm8fis)
+[Play Pawcall in your browser](https://pawcall-sunpaw-bay.pages.dev/) · [Watch the 2:57 gameplay demo on YouTube](https://youtu.be/yN8odMOU4I8)
 
 **One puppy, three ways to play.** Open [index.html](index.html) in a desktop browser. Select English or Korean in the upper corner. Press a number on the main menu or select the matching button.
 
